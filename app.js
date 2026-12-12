@@ -81,6 +81,14 @@
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
+  /* ---------- horizon link ---------- */
+
+  // assign a goalKey to each horizon so waypoints can be tagged
+  state.horizons = state.horizons || {};
+  Object.keys(state.horizons).forEach(function (y) {
+    if (!state.horizons[y].goalKey) state.horizons[y].goalKey = "g" + y;
+  });
+
   /* ---------- theme ---------- */
 
   function applyTheme() {
@@ -225,7 +233,8 @@
       done: false,
       due: todoDue.value || null,
       created: Date.now(),
-      doneAt: null
+      doneAt: null,
+      goalKey: null   // optional: set to a horizon goalKey to link
     });
     todoInput.value = "";
     todoDue.value = "";
@@ -400,11 +409,60 @@
         goal.maxLength = 120;
         goal.placeholder = "What should be true " + y + (y === 1 ? " year" : " years") + " from now?";
         goal.value = h.goal || "";
+        goal.setAttribute("aria-label", y + " year goal");
         goal.addEventListener("change", function () {
-          state.horizons[String(y)] = { goal: goal.value.trim(), pct: Number(h.pct) || 0 };
+          state.horizons[String(y)] = {
+            goal: goal.value.trim(), pct: Number(h.pct) || 0,
+            target: h.target || "", targetDate: h.targetDate || "", notes: h.notes || ""
+          };
           save();
         });
         head.appendChild(yr); head.appendChild(goal);
+
+        var targetRow = document.createElement("div");
+        targetRow.className = "horizon-target-row";
+        var target = document.createElement("input");
+        target.className = "horizon-target";
+        target.type = "text";
+        target.maxLength = 60;
+        target.placeholder = "Measurable target (e.g. 10 km, $3000)";
+        target.value = h.target || "";
+        target.setAttribute("aria-label", y + " year measurable target");
+        var targetDate = document.createElement("input");
+        targetDate.type = "date";
+        targetDate.className = "horizon-target-date";
+        targetDate.value = h.targetDate || "";
+        targetDate.setAttribute("aria-label", y + " year target date");
+        target.addEventListener("change", function () {
+          state.horizons[String(y)] = {
+            goal: goal.value.trim(), pct: Number(h.pct) || 0,
+            target: target.value.trim(), targetDate: targetDate.value, notes: h.notes || ""
+          };
+          save();
+        });
+        targetDate.addEventListener("change", function () {
+          state.horizons[String(y)] = {
+            goal: goal.value.trim(), pct: Number(h.pct) || 0,
+            target: target.value.trim(), targetDate: targetDate.value, notes: h.notes || ""
+          };
+          save();
+        });
+        targetRow.appendChild(target); targetRow.appendChild(targetDate);
+
+        var notes = document.createElement("textarea");
+        notes.className = "horizon-notes";
+        notes.maxLength = 500;
+        notes.rows = 2;
+        notes.placeholder = "Milestones, notes…";
+        notes.value = h.notes || "";
+        notes.setAttribute("aria-label", y + " year milestones and notes");
+        notes.addEventListener("change", function () {
+          state.horizons[String(y)] = {
+            goal: goal.value.trim(), pct: Number(h.pct) || 0,
+            target: target.value.trim(), targetDate: targetDate.value, notes: notes.value.trim()
+          };
+          save();
+        });
 
         var foot = document.createElement("div");
         foot.className = "horizon-foot";
@@ -421,13 +479,16 @@
           pct.textContent = range.value + "%";
         });
         range.addEventListener("change", function () {
-          state.horizons[String(y)] = { goal: goal.value.trim(), pct: Number(range.value) };
+          state.horizons[String(y)] = {
+            goal: goal.value.trim(), pct: Number(range.value),
+            target: target.value.trim(), targetDate: targetDate.value, notes: notes.value.trim()
+          };
           save();
           renderChart();
         });
         foot.appendChild(range); foot.appendChild(pct);
 
-        card.appendChild(head); card.appendChild(foot);
+        card.appendChild(head); card.appendChild(targetRow); card.appendChild(foot); card.appendChild(notes);
         horizonList.appendChild(card);
       })(year);
     }

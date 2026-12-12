@@ -281,6 +281,25 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
 .review-list li:last-child { border-bottom: none; }
 .review-list .review-when { color: var(--ink-soft); font-size: 12px; display: block; font-variant-numeric: tabular-nums; }
 
+/* ---------- horizon details ---------- */
+
+.horizon-target-row { display: flex; gap: 8px; margin-top: 6px; }
+.horizon-target { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid var(--hairline); border-radius: var(--radius); }
+.horizon-target-date { width: 96px; }
+
+.horizon-notes {
+  width: 100%;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  resize: vertical;
+  min-height: 44px;
+}
+
 .btn {
   font: inherit;
   font-weight: 600;
