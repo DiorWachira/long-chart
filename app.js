@@ -43,20 +43,52 @@
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) {
         var seeded = seedState();
+        seeded.horizons = normalizeHorizons(seeded.horizons);
         localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
         return seeded;
       }
       var parsed = JSON.parse(raw);
+      var horizons = parsed.horizons && typeof parsed.horizons === "object" ? parsed.horizons : {};
       return {
         theme: parsed.theme || null,
         todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-        horizons: parsed.horizons && typeof parsed.horizons === "object" ? parsed.horizons : {},
+        horizons: normalizeHorizons(horizons),
         pins: Array.isArray(parsed.pins) ? parsed.pins : [],
         archived: Array.isArray(parsed.archived) ? parsed.archived : []
       };
     } catch (e) {
       return defaultState();
     }
+  }
+
+  /* migrate flat {goal,pct,...} horizons to {goals:[{...}]} */
+  function normalizeHorizons(horizons) {
+    var out = {};
+    Object.keys(horizons).forEach(function (y) {
+      var h = horizons[y];
+      if (h && Array.isArray(h.goals)) { out[y] = h; return; }
+      var goals = [];
+      if (h && (h.goal || h.pct)) {
+        goals.push({
+          id: h.goalKey || uid(),
+          text: h.goal || "",
+          pct: Number(h.pct) || 0,
+          primary: true
+        });
+      }
+      out[y] = {
+        goals: goals,
+        target: (h && h.target) || "",
+        targetDate: (h && h.targetDate) || "",
+        notes: (h && h.notes) || ""
+      };
+    });
+    return out;
+  }
+
+  function primaryGoal(h) {
+    if (!h || !h.goals || !h.goals.length) return null;
+    return h.goals.filter(function (g) { return g.primary; })[0] || h.goals[0];
   }
 
   var savedIndicator = document.getElementById("saved-indicator");
@@ -80,14 +112,6 @@
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
-
-  /* ---------- horizon link ---------- */
-
-  // assign a goalKey to each horizon so waypoints can be tagged
-  state.horizons = state.horizons || {};
-  Object.keys(state.horizons).forEach(function (y) {
-    if (!state.horizons[y].goalKey) state.horizons[y].goalKey = "g" + y;
-  });
 
   /* ---------- theme ---------- */
 
@@ -142,17 +166,18 @@
 
     for (var year = 10; year >= 1; year--) {
       var r = RING_MIN + (year - 1) * RING_STEP;
-      var h = state.horizons[String(year)] || { goal: "", pct: 0 };
-      var pct = Math.min(100, Math.max(0, Number(h.pct) || 0));
+      var h = state.horizons[String(year)] || { goals: [] };
+      var pg = primaryGoal(h);
+      var pct = pg ? Math.min(100, Math.max(0, Number(pg.pct) || 0)) : 0;
       var circ = 2 * Math.PI * r;
-      if (h.goal || pct > 0) anyGoals = true;
+      if ((pg && pg.text) || pct > 0) anyGoals = true;
 
       var g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "ring-group");
       g.setAttribute("tabindex", "0");
       g.setAttribute("role", "button");
       g.setAttribute("aria-label", "Open " + year + (year === 1 ? " year" : " years") + " horizon" +
-        (h.goal ? ": " + h.goal : "") + (pct ? ", " + pct + " percent progress" : ""));
+        (pg && pg.text ? ": " + pg.text : "") + (pct ? ", " + pct + " percent progress" : ""));
 
       var open = function (y) {
         return function () { activateView("horizons"); focusHorizon(y); };
@@ -191,7 +216,7 @@
       btn.type = "button";
       btn.className = "link-btn";
       btn.textContent = year + (year === 1 ? " year" : " years") + " — " +
-        (h.goal || "no goal set") + (pct ? " (" + pct + "%)" : "");
+        (pg && pg.text ? pg.text : "no goal set") + (pct ? " (" + pct + "%)" : "");
       btn.addEventListener("click", open);
       li.appendChild(btn);
       list.appendChild(li);
@@ -234,7 +259,7 @@
       due: todoDue.value || null,
       created: Date.now(),
       doneAt: null,
-      goalKey: null   // optional: set to a horizon goalKey to link
+      goalYear: null  // optional: link this waypoint to a horizon year
     });
     todoInput.value = "";
     todoDue.value = "";
@@ -294,7 +319,29 @@
         renderArchived();
       });
 
-      li.appendChild(check); li.appendChild(span); li.appendChild(edit); li.appendChild(del);
+      var link = document.createElement("select");
+      link.className = "todo-link";
+      link.setAttribute("aria-label", "Link to horizon: " + t.text);
+      var none = document.createElement("option");
+      none.value = "";
+      none.textContent = "no horizon";
+      link.appendChild(none);
+      for (var y = 1; y <= 10; y++) {
+        var hh = state.horizons[String(y)];
+        var pg = primaryGoal(hh);
+        if (!pg || !pg.text) continue;
+        var opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = y + "y — " + pg.text;
+        link.appendChild(opt);
+      }
+      link.value = t.goalYear || "";
+      link.addEventListener("change", function () {
+        t.goalYear = link.value || null;
+        save();
+      });
+
+      li.appendChild(check); li.appendChild(span); li.appendChild(link); li.appendChild(edit); li.appendChild(del);
       todoList.appendChild(li);
     });
 
@@ -392,32 +439,107 @@
     horizonList.innerHTML = "";
     for (var year = 1; year <= 10; year++) {
       (function (y) {
-        var h = state.horizons[String(y)] || { goal: "", pct: 0 };
+        var key = String(y);
+        var h = state.horizons[key] || { goals: [], target: "", targetDate: "", notes: "" };
+        if (!state.horizons[key]) state.horizons[key] = h;
 
         var card = document.createElement("div");
         card.className = "horizon";
-        card.setAttribute("data-year", String(y));
+        card.setAttribute("data-year", key);
 
         var head = document.createElement("div");
         head.className = "horizon-head";
         var yr = document.createElement("span");
         yr.className = "horizon-year";
         yr.textContent = y + (y === 1 ? " year" : " years");
-        var goal = document.createElement("input");
-        goal.className = "horizon-goal";
-        goal.type = "text";
-        goal.maxLength = 120;
-        goal.placeholder = "What should be true " + y + (y === 1 ? " year" : " years") + " from now?";
-        goal.value = h.goal || "";
-        goal.setAttribute("aria-label", y + " year goal");
-        goal.addEventListener("change", function () {
-          state.horizons[String(y)] = {
-            goal: goal.value.trim(), pct: Number(h.pct) || 0,
-            target: h.target || "", targetDate: h.targetDate || "", notes: h.notes || ""
-          };
+        head.appendChild(yr);
+
+        var goalsWrap = document.createElement("div");
+        goalsWrap.className = "horizon-goals";
+
+        function persist(mutator) {
+          mutator(h);
+          state.horizons[key] = h;
           save();
+          renderChart();
+        }
+
+        function renderGoalRows() {
+          goalsWrap.innerHTML = "";
+          h.goals.forEach(function (g) {
+            var row = document.createElement("div");
+            row.className = "goal-row";
+
+            var star = document.createElement("button");
+            star.type = "button";
+            star.className = "goal-star" + (g.primary ? " is-primary" : "");
+            star.textContent = g.primary ? "★" : "☆";
+            star.setAttribute("aria-label", (g.primary ? "Primary goal: " : "Mark primary: ") + (g.text || "untitled"));
+            star.setAttribute("aria-pressed", g.primary ? "true" : "false");
+            star.addEventListener("click", function () {
+              persist(function () {
+                h.goals.forEach(function (x) { x.primary = false; });
+                g.primary = true;
+              });
+              renderHorizons();
+            });
+
+            var text = document.createElement("input");
+            text.type = "text";
+            text.className = "horizon-goal";
+            text.maxLength = 120;
+            text.placeholder = "A goal " + y + (y === 1 ? " year" : " years") + " from now";
+            text.value = g.text || "";
+            text.setAttribute("aria-label", y + " year goal text");
+            text.addEventListener("change", function () {
+              persist(function () { g.text = text.value.trim(); });
+            });
+
+            var range = document.createElement("input");
+            range.type = "range";
+            range.className = "goal-range";
+            range.min = "0"; range.max = "100"; range.step = "5";
+            range.value = String(g.pct || 0);
+            range.setAttribute("aria-label", "Progress for: " + (g.text || "untitled goal"));
+            var pct = document.createElement("span");
+            pct.className = "horizon-pct";
+            pct.textContent = (g.pct || 0) + "%";
+            range.addEventListener("input", function () { pct.textContent = range.value + "%"; });
+            range.addEventListener("change", function () {
+              persist(function () { g.pct = Number(range.value); });
+            });
+
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "todo-del";
+            del.textContent = "✕";
+            del.setAttribute("aria-label", "Remove goal: " + (g.text || "untitled"));
+            del.addEventListener("click", function () {
+              persist(function () {
+                h.goals = h.goals.filter(function (x) { return x.id !== g.id; });
+                if (g.primary && h.goals.length) h.goals[0].primary = true;
+              });
+              renderHorizons();
+            });
+
+            row.appendChild(star); row.appendChild(text); row.appendChild(range); row.appendChild(pct); row.appendChild(del);
+            goalsWrap.appendChild(row);
+          });
+        }
+        renderGoalRows();
+
+        var addGoal = document.createElement("button");
+        addGoal.type = "button";
+        addGoal.className = "link-btn goal-add";
+        addGoal.textContent = "+ add goal";
+        addGoal.addEventListener("click", function () {
+          persist(function () {
+            h.goals.push({ id: uid(), text: "", pct: 0, primary: h.goals.length === 0 });
+          });
+          renderHorizons();
+          var last = goalsWrap.lastChild;
+          if (last) last.querySelector(".horizon-goal").focus();
         });
-        head.appendChild(yr); head.appendChild(goal);
 
         var targetRow = document.createElement("div");
         targetRow.className = "horizon-target-row";
@@ -434,18 +556,10 @@
         targetDate.value = h.targetDate || "";
         targetDate.setAttribute("aria-label", y + " year target date");
         target.addEventListener("change", function () {
-          state.horizons[String(y)] = {
-            goal: goal.value.trim(), pct: Number(h.pct) || 0,
-            target: target.value.trim(), targetDate: targetDate.value, notes: h.notes || ""
-          };
-          save();
+          persist(function () { h.target = target.value.trim(); h.targetDate = targetDate.value; });
         });
         targetDate.addEventListener("change", function () {
-          state.horizons[String(y)] = {
-            goal: goal.value.trim(), pct: Number(h.pct) || 0,
-            target: target.value.trim(), targetDate: targetDate.value, notes: h.notes || ""
-          };
-          save();
+          persist(function () { h.target = target.value.trim(); h.targetDate = targetDate.value; });
         });
         targetRow.appendChild(target); targetRow.appendChild(targetDate);
 
@@ -457,38 +571,11 @@
         notes.value = h.notes || "";
         notes.setAttribute("aria-label", y + " year milestones and notes");
         notes.addEventListener("change", function () {
-          state.horizons[String(y)] = {
-            goal: goal.value.trim(), pct: Number(h.pct) || 0,
-            target: target.value.trim(), targetDate: targetDate.value, notes: notes.value.trim()
-          };
-          save();
+          persist(function () { h.notes = notes.value.trim(); });
         });
 
-        var foot = document.createElement("div");
-        foot.className = "horizon-foot";
-        var range = document.createElement("input");
-        range.type = "range";
-        range.className = "horizon-range";
-        range.min = "0"; range.max = "100"; range.step = "5";
-        range.value = String(h.pct || 0);
-        range.setAttribute("aria-label", y + " year horizon progress");
-        var pct = document.createElement("span");
-        pct.className = "horizon-pct";
-        pct.textContent = (h.pct || 0) + "%";
-        range.addEventListener("input", function () {
-          pct.textContent = range.value + "%";
-        });
-        range.addEventListener("change", function () {
-          state.horizons[String(y)] = {
-            goal: goal.value.trim(), pct: Number(range.value),
-            target: target.value.trim(), targetDate: targetDate.value, notes: notes.value.trim()
-          };
-          save();
-          renderChart();
-        });
-        foot.appendChild(range); foot.appendChild(pct);
-
-        card.appendChild(head); card.appendChild(targetRow); card.appendChild(foot); card.appendChild(notes);
+        card.appendChild(head); card.appendChild(goalsWrap); card.appendChild(addGoal);
+        card.appendChild(targetRow); card.appendChild(notes);
         horizonList.appendChild(card);
       })(year);
     }

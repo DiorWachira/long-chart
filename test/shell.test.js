@@ -65,4 +65,7 @@ test("core loop behaviour is implemented in app.js", () => {
   assert.ok(js.includes("todo-due"), "due date field");
   assert.ok(js.includes("renderReview"), "weekly review view");
   assert.ok(js.includes('"review"'), "review tab/shortcut");
+  assert.ok(js.includes("normalizeHorizons"), "horizon migration to goal lists");
+  assert.ok(js.includes("primaryGoal"), "primary goal drives chart arc");
+  assert.ok(js.includes("goalYear"), "waypoint-to-horizon link");
 });

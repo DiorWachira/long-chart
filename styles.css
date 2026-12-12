@@ -283,6 +283,26 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
 
 /* ---------- horizon details ---------- */
 
+.horizon-goals { display: grid; gap: 6px; margin-top: 4px; }
+.goal-row { display: flex; align-items: center; gap: 8px; }
+.goal-row .horizon-goal { flex: 1; min-width: 0; }
+.goal-range { flex: 0 1 110px; min-height: 32px; accent-color: var(--sea); }
+.goal-star {
+  border: none; background: none; cursor: pointer;
+  font-size: 17px; color: var(--ink-soft); padding: 4px;
+  min-width: 32px; min-height: 32px;
+}
+.goal-star.is-primary { color: var(--signal); }
+.goal-add { margin-top: 6px; padding-left: 0; }
+.todo-link {
+  font: inherit; font-size: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  max-width: 130px;
+  min-height: 32px;
+}
 .horizon-target-row { display: flex; gap: 8px; margin-top: 6px; }
 .horizon-target { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid var(--hairline); border-radius: var(--radius); }
 .horizon-target-date { width: 96px; }
