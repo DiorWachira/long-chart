@@ -110,6 +110,7 @@
       v.classList.toggle("is-active", v.id === "view-" + name);
     });
     if (name === "chart") renderChart();
+    if (name === "review") renderReview();
   }
 
   tabs.forEach(function (tab) {
@@ -206,23 +207,39 @@
 
   var todoForm = document.getElementById("todo-form");
   var todoInput = document.getElementById("todo-input");
+  var todoDue = document.getElementById("todo-due");
   var todoList = document.getElementById("todo-list");
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
 
   todoForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = todoInput.value.trim();
     if (!text) return;
-    state.todos.unshift({ id: uid(), text: text, done: false });
+    state.todos.unshift({
+      id: uid(),
+      text: text,
+      done: false,
+      due: todoDue.value || null,
+      created: Date.now(),
+      doneAt: null
+    });
     todoInput.value = "";
+    todoDue.value = "";
     save();
     renderTodos();
   });
 
   function renderTodos() {
     todoList.innerHTML = "";
+    var today = todayStr();
     state.todos.forEach(function (t) {
+      var overdue = !t.done && t.due && t.due < today;
       var li = document.createElement("li");
-      li.className = "todo-item" + (t.done ? " is-done" : "");
+      li.className = "todo-item" + (t.done ? " is-done" : "") + (overdue ? " is-overdue" : "");
 
       var check = document.createElement("input");
       check.type = "checkbox";
@@ -231,6 +248,7 @@
       check.setAttribute("aria-label", "Mark done: " + t.text);
       check.addEventListener("change", function () {
         t.done = check.checked;
+        t.doneAt = check.checked ? Date.now() : null;
         save();
         renderTodos();
       });
@@ -238,6 +256,12 @@
       var span = document.createElement("span");
       span.className = "todo-text";
       span.textContent = t.text;
+      if (t.due) {
+        var due = document.createElement("span");
+        due.className = "todo-due";
+        due.textContent = " · due " + t.due + (overdue ? " (overdue)" : "");
+        span.appendChild(due);
+      }
 
       var edit = document.createElement("button");
       edit.className = "todo-edit";
@@ -465,6 +489,40 @@
     document.getElementById("board-empty").style.display = state.pins.length ? "none" : "";
   }
 
+  /* ---------- weekly review ---------- */
+
+  function renderReview() {
+    var now = Date.now();
+    var weekAgo = now - 7 * 24 * 3600 * 1000;
+    var today = todayStr();
+
+    var done = state.todos.filter(function (t) { return t.done && t.doneAt && t.doneAt >= weekAgo; })
+      .concat(state.archived.filter(function (t) { return t.doneAt && t.doneAt >= weekAgo; }));
+    var missed = state.todos.filter(function (t) { return !t.done && t.due && t.due < today; });
+    var carried = state.todos.filter(function (t) { return !t.done && !(t.due && t.due < today); });
+
+    fillReviewList("review-done", "review-done-empty", done, function (t) {
+      return t.text + (t.doneAt ? " — " + new Date(t.doneAt).toLocaleDateString() : "");
+    });
+    fillReviewList("review-missed", "review-missed-empty", missed, function (t) {
+      return t.text + " — was due " + t.due;
+    });
+    fillReviewList("review-carried", "review-carried-empty", carried, function (t) {
+      return t.text + (t.due ? " — due " + t.due : "");
+    });
+  }
+
+  function fillReviewList(listId, emptyId, items, label) {
+    var list = document.getElementById(listId);
+    list.innerHTML = "";
+    items.forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = label(t);
+      list.appendChild(li);
+    });
+    document.getElementById(emptyId).style.display = items.length ? "none" : "";
+  }
+
   /* ---------- data: export / import / reset ---------- */
 
   document.getElementById("export-btn").addEventListener("click", function () {
@@ -628,8 +686,8 @@
   document.addEventListener("keydown", function (e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (!tourEl.hidden) return;
-    var views = ["chart", "today", "horizons", "board"];
-    if (e.key >= "1" && e.key <= "4") activateView(views[Number(e.key) - 1]);
+    var views = ["chart", "today", "horizons", "board", "review"];
+    if (e.key >= "1" && e.key <= "5") activateView(views[Number(e.key) - 1]);
     else if (e.key === "?") startTour();
     else if (e.key === "n" || e.key === "N") {
       activateView("today");
@@ -646,6 +704,7 @@
     renderHorizons();
     renderBoard();
     renderChart();
+    renderReview();
   }
 
   applyTheme();

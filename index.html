@@ -31,6 +31,7 @@
       <button class="tab" role="tab" aria-selected="false" data-view="today">Today</button>
       <button class="tab" role="tab" aria-selected="false" data-view="horizons">Horizons</button>
       <button class="tab" role="tab" aria-selected="false" data-view="board">Board</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="review">Review</button>
     </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
       <span class="theme-toggle-icon" aria-hidden="true"></span>
@@ -64,6 +65,7 @@
       <h2 class="panel-title">Today's route</h2>
       <form id="todo-form" class="todo-form">
         <input id="todo-input" type="text" maxlength="140" placeholder="Add a waypoint…" autocomplete="off" required aria-label="New waypoint">
+        <input id="todo-due" type="date" aria-label="Due date (optional)" title="Due date (optional)">
         <button type="submit" class="btn">Add</button>
       </form>
       <p class="todo-count" id="todo-count"></p>
@@ -79,6 +81,30 @@
     <div class="panel">
       <h2 class="panel-title">Horizons, 1 to 10 years out</h2>
       <div id="horizon-list" class="horizon-list"></div>
+    </div>
+  </section>
+
+  <!-- REVIEW: weekly review -->
+  <section id="view-review" class="view" role="tabpanel" aria-label="Weekly review">
+    <div class="panel">
+      <h2 class="panel-title">This week on the chart</h2>
+      <div class="review-cols">
+        <div>
+          <h3 class="review-head review-done">Completed</h3>
+          <ul id="review-done" class="review-list"></ul>
+          <p id="review-done-empty" class="empty-note">Nothing completed this week.</p>
+        </div>
+        <div>
+          <h3 class="review-head review-missed">Missed (overdue)</h3>
+          <ul id="review-missed" class="review-list"></ul>
+          <p id="review-missed-empty" class="empty-note">Nothing overdue. Fair winds.</p>
+        </div>
+        <div>
+          <h3 class="review-head review-carried">Carried over</h3>
+          <ul id="review-carried" class="review-list"></ul>
+          <p id="review-carried-empty" class="empty-note">Nothing carried over.</p>
+        </div>
+      </div>
     </div>
   </section>
 
