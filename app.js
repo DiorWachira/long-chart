@@ -18,18 +18,25 @@
         { id: uid(), text: "Polish CV and LinkedIn for grad roles", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "1" },
         { id: uid(), text: "Apply to 5 graduate / junior SWE roles", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "1" },
         { id: uid(), text: "Solve 3 LeetCode problems this week", done: true, due: null, created: Date.now(), doneAt: Date.now(), goalYear: "1" },
-        { id: uid(), text: "Book a mock interview with a friend", done: false, due: null, created: Date.now(), doneAt: null, goalYear: null }
+        { id: uid(), text: "Book a mock interview with a friend", done: false, due: null, created: Date.now(), doneAt: null, goalYear: null },
+        { id: uid(), text: "Push portfolio projects to GitHub with READMEs", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "2" },
+        { id: uid(), text: "Celebrate — course complete!", done: false, due: null, created: Date.now(), doneAt: null, goalYear: null }
       ],
       horizons: normalizeHorizons({
         "1": { goal: "Land a junior software engineer role", pct: 30 },
-        "2": { goal: "Build one shipped side project with real users", pct: 15 },
-        "5": { goal: "Be a mid-level engineer contributing to system design", pct: 5 },
+        "2": { goal: "Ship one side project with real users", pct: 15 },
+        "3": { goal: "Contribute to open source and pass hard technical interviews", pct: 5 },
+        "5": { goal: "Mid-level engineer owning system design end to end", pct: 5 },
+        "7": { goal: "Senior engineer mentoring others on the team", pct: 0 },
         "10": { goal: "Lead a product I'm proud of — or start one", pct: 2 }
       }),
       pins: [
         { id: uid(), img: "https://picsum.photos/seed/longchart-ide/640/480", cap: "The desk where the side project ships" },
         { id: uid(), img: "https://picsum.photos/seed/longchart-whiteboard/640/480", cap: "System design on a whiteboard, finally clicking" },
-        { id: uid(), img: "https://picsum.photos/seed/longchart-conference/640/480", cap: "First tech conference talk" }
+        { id: uid(), img: "https://picsum.photos/seed/longchart-conference/640/480", cap: "First tech conference talk" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-graduation/640/480", cap: "Graduation day — the first waypoint" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-team/640/480", cap: "A team I'd want to build with" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-laptop/640/480", cap: "First day at the new job" }
       ]
     };
   }
