@@ -164,6 +164,20 @@
 
     var anyGoals = false;
 
+    /* meridian ticks around the outer edge */
+    for (var deg = 0; deg < 360; deg += 15) {
+      var a = deg * Math.PI / 180;
+      var tick = document.createElementNS(SVG_NS, "line");
+      tick.setAttribute("x1", CX + 248 * Math.cos(a));
+      tick.setAttribute("y1", CY + 248 * Math.sin(a));
+      tick.setAttribute("x2", CX + 256 * Math.cos(a));
+      tick.setAttribute("y2", CY + 256 * Math.sin(a));
+      tick.setAttribute("stroke", "var(--ink)");
+      tick.setAttribute("stroke-width", deg % 45 === 0 ? "1.5" : "0.75");
+      tick.setAttribute("opacity", "0.4");
+      svg.appendChild(tick);
+    }
+
     for (var year = 10; year >= 1; year--) {
       var r = RING_MIN + (year - 1) * RING_STEP;
       var h = state.horizons[String(year)] || { goals: [] };

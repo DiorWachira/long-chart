@@ -44,6 +44,23 @@
   <!-- CHART: concentric horizon rings -->
   <section id="view-chart" class="view is-active" role="tabpanel" aria-label="Chart">
     <div class="chart-wrap">
+      <svg class="chart-rose" viewBox="0 0 520 520" aria-hidden="true">
+        <g class="rose" transform="translate(260,260)">
+          <circle r="252" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 6" opacity="0.5"/>
+          <circle r="228" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.35"/>
+          <g class="rose-star" opacity="0.16">
+            <path d="M0,-244 L7,-7 L0,0 L-7,-7 Z"/>
+            <path d="M0,244 L7,7 L0,0 L-7,7 Z"/>
+            <path d="M-244,0 L-7,7 L0,0 L-7,-7 Z"/>
+            <path d="M244,0 L7,7 L0,0 L7,-7 Z"/>
+            <path d="M0,-244 L5,-5 L0,0 L-5,-5 Z" transform="rotate(45)"/>
+            <path d="M0,244 L5,5 L0,0 L-5,5 Z" transform="rotate(45)"/>
+            <path d="M-244,0 L-5,5 L0,0 L-5,-5 Z" transform="rotate(45)"/>
+            <path d="M244,0 L5,5 L0,0 L5,-5 Z" transform="rotate(45)"/>
+          </g>
+          <text y="-232" text-anchor="middle" class="rose-n">N</text>
+        </g>
+      </svg>
       <svg id="chart-svg" viewBox="0 0 520 520" role="img" aria-label="Horizon rings, one to ten years"></svg>
       <div class="chart-centre">
         <p class="chart-centre-date" id="chart-date"></p>
@@ -124,6 +141,9 @@
 </main>
 
 <footer class="footer">
+  <svg class="wave-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,12 Q75,2 150,12 T300,12 T450,12 T600,12 T750,12 T900,12 T1050,12 T1200,12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
   <p>Drawn locally in your browser — nothing leaves this page. <span id="saved-indicator" class="saved-indicator" role="status" aria-live="polite"></span></p>
   <p class="footer-data">
     <button id="export-btn" class="link-btn" type="button">Export data</button>
