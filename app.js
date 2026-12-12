@@ -3,6 +3,11 @@
   "use strict";
 
   var STORE_KEY = "long-chart-v1";
+
+  /* register service worker for offline shell */
+  if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
   var TOUR_KEY = "long-chart-tour-seen";
 
   function seedState() {
