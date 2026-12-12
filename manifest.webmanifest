@@ -1,0 +1,18 @@
+{
+  "name": "The Long Chart",
+  "short_name": "Long Chart",
+  "description": "A life, plotted: todos, 1-10 year horizons and a vision board as one expedition chart.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#22303a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
