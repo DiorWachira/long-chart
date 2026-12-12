@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#f6f1e6"/>
+  <rect width="1280" height="64" fill="#fffdf7"/>
+  <rect y="61" width="1280" height="3" fill="#22303a"/>
+  <text x="60" y="40" font-family="Georgia, serif" font-size="22" fill="#22303a" font-weight="bold">The Long Chart</text>
+  <g font-size="14" fill="#5a6a75">
+    <text x="832" y="37">Chart</text><text x="905" y="37">Today</text><text x="980" y="37">Horizons</text>
+    <rect x="1050" y="18" width="62" height="28" rx="6" fill="none" stroke="#b3402a"/>
+    <text x="1060" y="37" fill="#b3402a">Board</text>
+    <text x="1125" y="37">Review</text>
+  </g>
+  <rect x="290" y="110" width="700" height="560" rx="10" fill="#fffdf7" stroke="#d8cfbc"/>
+  <text x="320" y="155" font-family="Georgia, serif" font-size="24" fill="#22303a" font-weight="bold">Vision board</text>
+  <g>
+    <rect x="320" y="180" width="200" height="150" rx="8" fill="#d8cfbc"/>
+    <rect x="540" y="180" width="200" height="150" rx="8" fill="#c9bfa8"/>
+    <rect x="760" y="180" width="200" height="150" rx="8" fill="#d8cfbc"/>
+    <rect x="320" y="345" width="200" height="150" rx="8" fill="#c9bfa8"/>
+    <rect x="540" y="345" width="200" height="150" rx="8" fill="#d8cfbc"/>
+    <rect x="760" y="345" width="200" height="150" rx="8" fill="#c9bfa8"/>
+    <g font-size="12" fill="#22303a">
+      <text x="330" y="352">The desk where the side project ships</text>
+      <text x="550" y="352">System design, finally clicking</text>
+      <text x="770" y="352">First tech conference talk</text>
+      <text x="330" y="517">Graduation day</text>
+      <text x="550" y="517">A team I'd want to build with</text>
+      <text x="770" y="517">First day at the new job</text>
+    </g>
+  </g>
+</svg>

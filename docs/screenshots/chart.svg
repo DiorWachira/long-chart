@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Georgia, serif">
+  <rect width="1280" height="800" fill="#f6f1e6"/>
+  <rect width="1280" height="64" fill="#fffdf7"/>
+  <rect y="61" width="1280" height="3" fill="#22303a"/>
+  <circle cx="60" cy="32" r="14" fill="none" stroke="#22303a" stroke-width="2"/>
+  <circle cx="60" cy="32" r="8" fill="none" stroke="#22303a" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="86" y="40" font-size="22" fill="#22303a" font-weight="bold">The Long Chart</text>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#5a6a75">
+    <rect x="820" y="18" width="70" height="28" rx="6" fill="none" stroke="#b3402a"/>
+    <text x="832" y="37">Chart</text>
+    <text x="905" y="37">Today</text>
+    <text x="970" y="37">Horizons</text>
+    <text x="1050" y="37">Board</text>
+    <text x="1115" y="37">Review</text>
+  </g>
+  <g transform="translate(640,420)">
+    <circle r="252" fill="none" stroke="#22303a" stroke-width="1" stroke-dasharray="1 6" opacity="0.5"/>
+    <text y="-232" text-anchor="middle" font-size="20" fill="#b3402a" font-weight="bold">N</text>
+    <g fill="none" stroke="#d8cfbc" stroke-width="10">
+      <circle r="235"/><circle r="214"/><circle r="193"/><circle r="172"/><circle r="151"/>
+      <circle r="130"/><circle r="109"/><circle r="88"/><circle r="67"/><circle r="46"/>
+    </g>
+    <circle r="214" fill="none" stroke="#3e6b6f" stroke-width="10" stroke-dasharray="470 1345" transform="rotate(-90)"/>
+    <circle r="172" fill="none" stroke="#3e6b6f" stroke-width="10" stroke-dasharray="240 1081" transform="rotate(-90)"/>
+    <circle r="67" fill="none" stroke="#3e6b6f" stroke-width="10" stroke-dasharray="130 421" transform="rotate(-90)"/>
+    <g font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#22303a" text-anchor="middle">
+      <text y="-220">10y</text><text y="-199">9y</text><text y="-178">8y</text><text y="-157">7y</text>
+      <text y="-136">6y</text><text y="-115">5y</text><text y="-94">4y</text><text y="-73">3y</text>
+      <text y="-52">2y</text><text y="-31">1y</text>
+    </g>
+    <text y="-6" text-anchor="middle" font-size="17" fill="#22303a">Saturday, December 12, 2026</text>
+    <text y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#5a6a75">4 waypoints to reach</text>
+  </g>
+</svg>

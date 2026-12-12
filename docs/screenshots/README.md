@@ -1,14 +1,12 @@
 # Screenshots
 
-Place the captured PNGs here so the paths in the root `README.md` resolve:
+The root `README.md` currently references hand-drawn SVG illustrations of each
+view (`chart.svg`, `today.svg`, `horizons.svg`, `board.svg`, `review.svg`) because
+no headless browser is available in the build environment.
 
-- `chart.png` — Chart view (light, desktop 1280×800)
-- `today.png` — Today / waypoints
-- `horizons.png` — Horizons goals
-- `board.png` — Vision board
-- `review.png` — Weekly review
-
-Capture with Playwright, e.g.:
+To swap in real captures, save PNGs here as `chart.png`, `today.png`,
+`horizons.png`, `board.png`, `review.png` and update the extensions in the
+README, e.g.:
 
 ```
 npx playwright screenshot https://diorwachira.github.io/long-chart/ docs/screenshots/chart.png --viewport-size=1280,800

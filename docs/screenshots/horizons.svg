@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#f6f1e6"/>
+  <rect width="1280" height="64" fill="#fffdf7"/>
+  <rect y="61" width="1280" height="3" fill="#22303a"/>
+  <text x="60" y="40" font-family="Georgia, serif" font-size="22" fill="#22303a" font-weight="bold">The Long Chart</text>
+  <g font-size="14" fill="#5a6a75">
+    <text x="832" y="37">Chart</text><text x="905" y="37">Today</text>
+    <rect x="960" y="18" width="92" height="28" rx="6" fill="none" stroke="#b3402a"/>
+    <text x="972" y="37" fill="#b3402a">Horizons</text>
+    <text x="1065" y="37">Board</text><text x="1130" y="37">Review</text>
+  </g>
+  <rect x="290" y="110" width="700" height="560" rx="10" fill="#fffdf7" stroke="#d8cfbc"/>
+  <text x="320" y="155" font-family="Georgia, serif" font-size="24" fill="#22303a" font-weight="bold">Horizons</text>
+  <g>
+    <text x="320" y="200" font-family="Georgia, serif" font-size="17" fill="#b3402a" font-weight="bold">1 year</text>
+    <text x="345" y="228" font-size="11" fill="#b3402a">★</text>
+    <rect x="365" y="212" width="380" height="30" rx="6" fill="#f6f1e6" stroke="#d8cfbc"/>
+    <text x="375" y="232" font-size="14" fill="#22303a">Land a junior software engineer role</text>
+    <rect x="760" y="218" width="110" height="16" rx="8" fill="#d8cfbc"/>
+    <rect x="760" y="218" width="33" height="16" rx="8" fill="#3e6b6f"/>
+    <text x="880" y="232" font-size="13" fill="#5a6a75">30%</text>
+  </g>
+  <g>
+    <text x="320" y="290" font-family="Georgia, serif" font-size="17" fill="#22303a" font-weight="bold">2 years</text>
+    <text x="345" y="318" font-size="11" fill="#b3402a">★</text>
+    <rect x="365" y="302" width="380" height="30" rx="6" fill="#f6f1e6" stroke="#d8cfbc"/>
+    <text x="375" y="322" font-size="14" fill="#22303a">Ship one side project with real users</text>
+    <rect x="760" y="308" width="110" height="16" rx="8" fill="#d8cfbc"/>
+    <rect x="760" y="308" width="17" height="16" rx="8" fill="#3e6b6f"/>
+    <text x="880" y="322" font-size="13" fill="#5a6a75">15%</text>
+  </g>
+  <g>
+    <text x="320" y="380" font-family="Georgia, serif" font-size="17" fill="#22303a" font-weight="bold">5 years</text>
+    <text x="345" y="408" font-size="11" fill="#b3402a">★</text>
+    <rect x="365" y="392" width="380" height="30" rx="6" fill="#f6f1e6" stroke="#d8cfbc"/>
+    <text x="375" y="412" font-size="14" fill="#22303a">Mid-level engineer owning system design</text>
+    <rect x="760" y="398" width="110" height="16" rx="8" fill="#d8cfbc"/>
+    <rect x="760" y="398" width="6" height="16" rx="8" fill="#3e6b6f"/>
+    <text x="880" y="412" font-size="13" fill="#5a6a75">5%</text>
+  </g>
+  <g>
+    <text x="320" y="470" font-family="Georgia, serif" font-size="17" fill="#22303a" font-weight="bold">10 years</text>
+    <text x="345" y="498" font-size="11" fill="#b3402a">★</text>
+    <rect x="365" y="482" width="380" height="30" rx="6" fill="#f6f1e6" stroke="#d8cfbc"/>
+    <text x="375" y="502" font-size="14" fill="#22303a">Lead a product I'm proud of — or start one</text>
+    <rect x="760" y="488" width="110" height="16" rx="8" fill="#d8cfbc"/>
+    <text x="880" y="502" font-size="13" fill="#5a6a75">2%</text>
+  </g>
+  <text x="320" y="560" font-size="13" fill="#3e6b6f">+ add goal</text>
+</svg>

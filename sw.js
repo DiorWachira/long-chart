@@ -1,5 +1,5 @@
 /* The Long Chart service worker — app-shell cache, offline read access. */
-var CACHE = "long-chart-v2";
+var CACHE = "long-chart-v3";
 var SHELL = [
   "./",
   "./index.html",

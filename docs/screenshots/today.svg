@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#f6f1e6"/>
+  <rect width="1280" height="64" fill="#fffdf7"/>
+  <rect y="61" width="1280" height="3" fill="#22303a"/>
+  <text x="60" y="40" font-family="Georgia, serif" font-size="22" fill="#22303a" font-weight="bold">The Long Chart</text>
+  <g font-size="14" fill="#5a6a75">
+    <text x="832" y="37">Chart</text>
+    <rect x="895" y="18" width="66" height="28" rx="6" fill="none" stroke="#b3402a"/>
+    <text x="907" y="37" fill="#b3402a">Today</text>
+    <text x="975" y="37">Horizons</text><text x="1060" y="37">Board</text><text x="1125" y="37">Review</text>
+  </g>
+  <rect x="290" y="110" width="700" height="560" rx="10" fill="#fffdf7" stroke="#d8cfbc"/>
+  <text x="320" y="155" font-family="Georgia, serif" font-size="24" fill="#22303a" font-weight="bold">Today's route</text>
+  <rect x="320" y="180" width="420" height="44" rx="10" fill="#f6f1e6" stroke="#d8cfbc"/>
+  <text x="336" y="207" font-size="14" fill="#9aa7ae">Add a waypoint…</text>
+  <rect x="750" y="180" width="40" height="44" rx="10" fill="#22303a"/>
+  <text x="760" y="207" font-size="14" fill="#f6f1e6">Add</text>
+  <text x="320" y="248" font-size="13" fill="#5a6a75">4 of 6 remaining</text>
+  <g font-size="15" fill="#22303a">
+    <rect x="320" y="270" width="18" height="18" rx="4" fill="none" stroke="#3e6b6f" stroke-width="2"/>
+    <text x="350" y="284">Submit final-year project and demo it</text>
+    <rect x="320" y="310" width="18" height="18" rx="4" fill="none" stroke="#3e6b6f" stroke-width="2"/>
+    <text x="350" y="324">Polish CV and LinkedIn for grad roles</text>
+    <rect x="320" y="350" width="18" height="18" rx="4" fill="none" stroke="#3e6b6f" stroke-width="2"/>
+    <text x="350" y="364">Apply to 5 graduate / junior SWE roles</text>
+    <rect x="320" y="390" width="18" height="18" rx="4" fill="#3e6b6f"/>
+    <path d="M324,399 l4,4 l7,-8" stroke="#f6f1e6" stroke-width="2" fill="none"/>
+    <text x="350" y="404" fill="#5a6a75" text-decoration="line-through">Solve 3 LeetCode problems this week</text>
+    <rect x="320" y="430" width="18" height="18" rx="4" fill="none" stroke="#3e6b6f" stroke-width="2"/>
+    <text x="350" y="444">Push portfolio projects to GitHub</text>
+  </g>
+  <g stroke="#d8cfbc"><line x1="320" y1="292" x2="960" y2="292"/><line x1="320" y1="332" x2="960" y2="332"/><line x1="320" y1="372" x2="960" y2="372"/><line x1="320" y1="412" x2="960" y2="412"/><line x1="320" y1="452" x2="960" y2="452"/></g>
+  <text x="320" y="500" font-size="13" fill="#3e6b6f">Archived (0) ▾</text>
+</svg>

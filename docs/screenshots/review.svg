@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#f6f1e6"/>
+  <rect width="1280" height="64" fill="#fffdf7"/>
+  <rect y="61" width="1280" height="3" fill="#22303a"/>
+  <text x="60" y="40" font-family="Georgia, serif" font-size="22" fill="#22303a" font-weight="bold">The Long Chart</text>
+  <g font-size="14" fill="#5a6a75">
+    <text x="832" y="37">Chart</text><text x="905" y="37">Today</text><text x="980" y="37">Horizons</text><text x="1060" y="37">Board</text>
+    <rect x="1115" y="18" width="70" height="28" rx="6" fill="none" stroke="#b3402a"/>
+    <text x="1127" y="37" fill="#b3402a">Review</text>
+  </g>
+  <rect x="290" y="110" width="700" height="560" rx="10" fill="#fffdf7" stroke="#d8cfbc"/>
+  <text x="320" y="155" font-family="Georgia, serif" font-size="24" fill="#22303a" font-weight="bold">This week on the chart</text>
+  <text x="320" y="200" font-family="Georgia, serif" font-size="17" fill="#3e6b6f" font-weight="bold">Completed</text>
+  <text x="320" y="228" font-size="14" fill="#22303a">Solve 3 LeetCode problems this week</text>
+  <text x="540" y="200" font-family="Georgia, serif" font-size="17" fill="#8f3120" font-weight="bold">Missed (overdue)</text>
+  <text x="540" y="228" font-size="14" fill="#5a6a75">Nothing overdue. Fair winds.</text>
+  <text x="760" y="200" font-family="Georgia, serif" font-size="17" fill="#5a6a75" font-weight="bold">Carried over</text>
+  <text x="760" y="228" font-size="14" fill="#22303a">Submit final-year project and demo it</text>
+  <text x="760" y="252" font-size="14" fill="#22303a">Polish CV and LinkedIn for grad roles</text>
+</svg>

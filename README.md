@@ -8,15 +8,16 @@ Live at **https://diorwachira.github.io/long-chart/**
 
 ## Screenshots
 
-![Chart view](docs/screenshots/chart.png)
-![Today / waypoints](docs/screenshots/today.png)
-![Horizons](docs/screenshots/horizons.png)
-![Vision board](docs/screenshots/board.png)
-![Weekly review](docs/screenshots/review.png)
+![Chart view](docs/screenshots/chart.svg)
+![Today / waypoints](docs/screenshots/today.svg)
+![Horizons](docs/screenshots/horizons.svg)
+![Vision board](docs/screenshots/board.svg)
+![Weekly review](docs/screenshots/review.svg)
 
-> Capture them with any headless browser, e.g. Playwright:
+> These are hand-drawn SVG illustrations of each view. To replace them with real
+> captures, run e.g. Playwright on your machine:
 > `npx playwright screenshot https://diorwachira.github.io/long-chart/ docs/screenshots/chart.png --viewport-size=1280,800`
-> (repeat per tab, plus one dark-mode and one 390 px mobile shot).
+> (repeat per tab, plus one dark-mode `--color-scheme=dark` and one 390 px mobile shot).
 
 ## Run
 
