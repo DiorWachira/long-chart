@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var STORE_KEY = "long-chart-v1";
+  var STORE_KEY = "long-chart-v2";
 
   /* register service worker for offline shell */
   if (typeof window !== "undefined" && "serviceWorker" in navigator) {
