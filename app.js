@@ -14,20 +14,22 @@
     return {
       theme: null,
       todos: [
-        { id: uid(), text: "Book the flights for the autumn trip", done: false },
-        { id: uid(), text: "Read chapter 4 of the navigation book", done: true },
-        { id: uid(), text: "Water the plants before the weekend", done: false }
+        { id: uid(), text: "Submit final-year project and demo it", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "1" },
+        { id: uid(), text: "Polish CV and LinkedIn for grad roles", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "1" },
+        { id: uid(), text: "Apply to 5 graduate / junior SWE roles", done: false, due: null, created: Date.now(), doneAt: null, goalYear: "1" },
+        { id: uid(), text: "Solve 3 LeetCode problems this week", done: true, due: null, created: Date.now(), doneAt: Date.now(), goalYear: "1" },
+        { id: uid(), text: "Book a mock interview with a friend", done: false, due: null, created: Date.now(), doneAt: null, goalYear: null }
       ],
-      horizons: {
-        "1": { goal: "Run a 10k without stopping", pct: 40 },
-        "2": { goal: "Save an emergency fund of 3 months", pct: 25 },
-        "5": { goal: "Speak a second language conversationally", pct: 10 },
-        "10": { goal: "Own a small place by the sea", pct: 5 }
-      },
+      horizons: normalizeHorizons({
+        "1": { goal: "Land a junior software engineer role", pct: 30 },
+        "2": { goal: "Build one shipped side project with real users", pct: 15 },
+        "5": { goal: "Be a mid-level engineer contributing to system design", pct: 5 },
+        "10": { goal: "Lead a product I'm proud of — or start one", pct: 2 }
+      }),
       pins: [
-        { id: uid(), img: "https://picsum.photos/seed/longchart-sea/640/480", cap: "A small place by the sea" },
-        { id: uid(), img: "https://picsum.photos/seed/longchart-trail/640/480", cap: "The coastal trail, end to end" },
-        { id: uid(), img: "https://picsum.photos/seed/longchart-desk/640/480", cap: "A quiet desk for deep work" }
+        { id: uid(), img: "https://picsum.photos/seed/longchart-ide/640/480", cap: "The desk where the side project ships" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-whiteboard/640/480", cap: "System design on a whiteboard, finally clicking" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-conference/640/480", cap: "First tech conference talk" }
       ]
     };
   }
@@ -217,7 +219,7 @@
       }
 
       var label = document.createElementNS(SVG_NS, "text");
-      label.setAttribute("x", CX); label.setAttribute("y", CY - r - 6);
+      label.setAttribute("x", CX); label.setAttribute("y", CY - r + 15);
       label.setAttribute("class", "ring-label");
       label.setAttribute("pointer-events", "none");
       label.textContent = year + "y";
