@@ -62,4 +62,7 @@ test("core loop behaviour is implemented in app.js", () => {
   assert.ok(js.includes('startEdit(li, span, t)'), "edit waypoint");
   assert.ok(js.includes("state.horizons[String(y)]"), "horizon goal + progress");
   assert.ok(js.includes("state.pins.unshift"), "add pin");
+  assert.ok(js.includes("todo-due"), "due date field");
+  assert.ok(js.includes("renderReview"), "weekly review view");
+  assert.ok(js.includes('"review"'), "review tab/shortcut");
 });
