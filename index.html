@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Chart — a life, plotted</title>
+<meta name="description" content="Todos, 1–10 year plans and vision boards drawn as one expedition chart.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        <path d="M16 3v4M16 25v4M3 16h4M25 16h4" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <h1 class="brand-name">The Long Chart</h1>
+        <p class="brand-tag">a life, plotted</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab is-active" role="tab" aria-selected="true" data-view="chart">Chart</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="today">Today</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="horizons">Horizons</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="board">Board</button>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <span class="theme-toggle-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- CHART: concentric horizon rings -->
+  <section id="view-chart" class="view is-active" role="tabpanel" aria-label="Chart">
+    <div class="chart-wrap">
+      <svg id="chart-svg" viewBox="0 0 520 520" role="img" aria-label="Horizon rings, one to ten years"></svg>
+      <div class="chart-centre">
+        <p class="chart-centre-date" id="chart-date"></p>
+        <p class="chart-centre-due" id="chart-due"></p>
+      </div>
+    </div>
+    <p class="chart-hint">Select a ring to open that horizon. Progress is drawn from your Horizons entries.</p>
+  </section>
+
+  <!-- TODAY: waypoint list -->
+  <section id="view-today" class="view" role="tabpanel" aria-label="Today">
+    <div class="panel">
+      <h2 class="panel-title">Today's route</h2>
+      <form id="todo-form" class="todo-form">
+        <input id="todo-input" type="text" maxlength="140" placeholder="Add a waypoint…" autocomplete="off" required>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="todo-count" id="todo-count"></p>
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="todo-empty" class="empty-note">No waypoints yet. The day is uncharted — add one above.</p>
+    </div>
+  </section>
+
+  <!-- HORIZONS: 1–10 year plans -->
+  <section id="view-horizons" class="view" role="tabpanel" aria-label="Horizons">
+    <div class="panel">
+      <h2 class="panel-title">Horizons, 1 to 10 years out</h2>
+      <div id="horizon-list" class="horizon-list"></div>
+    </div>
+  </section>
+
+  <!-- BOARD: vision board -->
+  <section id="view-board" class="view" role="tabpanel" aria-label="Vision board">
+    <div class="panel">
+      <h2 class="panel-title">Vision board — ports of call</h2>
+      <form id="pin-form" class="pin-form">
+        <input id="pin-img" type="url" placeholder="Image URL (https://…)" autocomplete="off">
+        <input id="pin-cap" type="text" maxlength="80" placeholder="Caption" autocomplete="off" required>
+        <button type="submit" class="btn">Pin</button>
+      </form>
+      <div id="board-grid" class="board-grid"></div>
+      <p id="board-empty" class="empty-note">Nothing pinned yet. Add a place you want to reach.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Drawn locally in your browser — nothing leaves this page.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
