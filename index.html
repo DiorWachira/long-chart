@@ -55,12 +55,14 @@
     <div class="panel">
       <h2 class="panel-title">Today's route</h2>
       <form id="todo-form" class="todo-form">
-        <input id="todo-input" type="text" maxlength="140" placeholder="Add a waypoint…" autocomplete="off" required>
+        <input id="todo-input" type="text" maxlength="140" placeholder="Add a waypoint…" autocomplete="off" required aria-label="New waypoint">
         <button type="submit" class="btn">Add</button>
       </form>
       <p class="todo-count" id="todo-count"></p>
       <ul id="todo-list" class="todo-list"></ul>
-      <p id="todo-empty" class="empty-note">No waypoints yet. The day is uncharted — add one above.</p>
+      <p id="todo-empty" class="empty-note">No waypoints yet. The day is uncharted — add one above (or press N).</p>
+      <button id="archive-toggle" class="link-btn" type="button" aria-expanded="false">Archived (0)</button>
+      <ul id="archive-list" class="todo-list archive-list" hidden></ul>
     </div>
   </section>
 
@@ -77,8 +79,8 @@
     <div class="panel">
       <h2 class="panel-title">Vision board — ports of call</h2>
       <form id="pin-form" class="pin-form">
-        <input id="pin-img" type="url" placeholder="Image URL (https://…)" autocomplete="off">
-        <input id="pin-cap" type="text" maxlength="80" placeholder="Caption" autocomplete="off" required>
+        <input id="pin-img" type="url" placeholder="Image URL (https://…)" autocomplete="off" aria-label="Pin image URL (optional)">
+        <input id="pin-cap" type="text" maxlength="80" placeholder="Caption" autocomplete="off" required aria-label="Pin caption">
         <button type="submit" class="btn">Pin</button>
       </form>
       <div id="board-grid" class="board-grid"></div>
@@ -88,7 +90,7 @@
 </main>
 
 <footer class="footer">
-  <p>Drawn locally in your browser — nothing leaves this page.</p>
+  <p>Drawn locally in your browser — nothing leaves this page. <span id="saved-indicator" class="saved-indicator" role="status" aria-live="polite"></span></p>
   <p class="footer-data">
     <button id="export-btn" class="link-btn" type="button">Export data</button>
     <label class="link-btn" for="import-input">Import data</label>

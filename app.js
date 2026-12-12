@@ -28,7 +28,7 @@
   }
 
   function defaultState() {
-    return { theme: null, todos: [], horizons: {}, pins: [] };
+    return { theme: null, todos: [], horizons: {}, pins: [], archived: [] };
   }
 
   var state = load();
@@ -46,18 +46,29 @@
         theme: parsed.theme || null,
         todos: Array.isArray(parsed.todos) ? parsed.todos : [],
         horizons: parsed.horizons && typeof parsed.horizons === "object" ? parsed.horizons : {},
-        pins: Array.isArray(parsed.pins) ? parsed.pins : []
+        pins: Array.isArray(parsed.pins) ? parsed.pins : [],
+        archived: Array.isArray(parsed.archived) ? parsed.archived : []
       };
     } catch (e) {
       return defaultState();
     }
   }
 
+  var savedIndicator = document.getElementById("saved-indicator");
+  var savedTimer = null;
+
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      savedIndicator.textContent = "Saved ✓";
+      savedIndicator.classList.add("is-visible");
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () {
+        savedIndicator.classList.remove("is-visible");
+      }, 1600);
     } catch (e) {
-      /* storage full or blocked — app still works in memory */
+      savedIndicator.textContent = "Not saved (storage unavailable)";
+      savedIndicator.classList.add("is-visible");
     }
   }
 
@@ -190,18 +201,29 @@
       span.className = "todo-text";
       span.textContent = t.text;
 
+      var edit = document.createElement("button");
+      edit.className = "todo-edit";
+      edit.type = "button";
+      edit.textContent = "✎";
+      edit.setAttribute("aria-label", "Edit: " + t.text);
+      edit.addEventListener("click", function () {
+        startEdit(li, span, t);
+      });
+
       var del = document.createElement("button");
       del.className = "todo-del";
       del.type = "button";
       del.textContent = "✕";
-      del.setAttribute("aria-label", "Delete: " + t.text);
+      del.setAttribute("aria-label", "Archive: " + t.text);
       del.addEventListener("click", function () {
         state.todos = state.todos.filter(function (x) { return x.id !== t.id; });
+        state.archived.unshift(t);
         save();
         renderTodos();
+        renderArchived();
       });
 
-      li.appendChild(check); li.appendChild(span); li.appendChild(del);
+      li.appendChild(check); li.appendChild(span); li.appendChild(edit); li.appendChild(del);
       todoList.appendChild(li);
     });
 
@@ -209,6 +231,86 @@
     document.getElementById("todo-count").textContent =
       state.todos.length === 0 ? "" : left + " of " + state.todos.length + " remaining";
     document.getElementById("todo-empty").style.display = state.todos.length ? "none" : "";
+  }
+
+  function startEdit(li, span, t) {
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "todo-edit-input";
+    input.maxLength = 140;
+    input.value = t.text;
+    input.setAttribute("aria-label", "Edit waypoint");
+    span.replaceWith(input);
+    input.focus();
+    input.select();
+
+    var commit = function () {
+      var text = input.value.trim();
+      if (text) {
+        t.text = text;
+        save();
+      }
+      renderTodos();
+    };
+    input.addEventListener("blur", commit);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); commit(); }
+      if (e.key === "Escape") { renderTodos(); }
+    });
+  }
+
+  /* ---------- archive ---------- */
+
+  var archiveToggle = document.getElementById("archive-toggle");
+  var archiveList = document.getElementById("archive-list");
+
+  archiveToggle.addEventListener("click", function () {
+    var open = archiveList.hidden;
+    archiveList.hidden = !open;
+    archiveToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    archiveToggle.textContent = "Archived (" + state.archived.length + ")" + (open ? " ▴" : " ▾");
+  });
+
+  function renderArchived() {
+    archiveToggle.textContent = "Archived (" + state.archived.length + ")" +
+      (archiveList.hidden ? " ▾" : " ▴");
+    archiveList.innerHTML = "";
+    state.archived.forEach(function (t) {
+      var li = document.createElement("li");
+      li.className = "todo-item is-done archive-item";
+
+      var span = document.createElement("span");
+      span.className = "todo-text";
+      span.textContent = t.text;
+
+      var restore = document.createElement("button");
+      restore.className = "todo-edit";
+      restore.type = "button";
+      restore.textContent = "↩";
+      restore.setAttribute("aria-label", "Restore: " + t.text);
+      restore.addEventListener("click", function () {
+        state.archived = state.archived.filter(function (x) { return x.id !== t.id; });
+        state.todos.unshift(t);
+        save();
+        renderTodos();
+        renderArchived();
+      });
+
+      var del = document.createElement("button");
+      del.className = "todo-del";
+      del.type = "button";
+      del.textContent = "✕";
+      del.setAttribute("aria-label", "Delete forever: " + t.text);
+      del.addEventListener("click", function () {
+        if (!confirm("Delete this waypoint forever?")) return;
+        state.archived = state.archived.filter(function (x) { return x.id !== t.id; });
+        save();
+        renderArchived();
+      });
+
+      li.appendChild(span); li.appendChild(restore); li.appendChild(del);
+      archiveList.appendChild(li);
+    });
   }
 
   /* ---------- horizons ---------- */
@@ -491,12 +593,18 @@
     var views = ["chart", "today", "horizons", "board"];
     if (e.key >= "1" && e.key <= "4") activateView(views[Number(e.key) - 1]);
     else if (e.key === "?") startTour();
+    else if (e.key === "n" || e.key === "N") {
+      activateView("today");
+      todoInput.focus();
+      e.preventDefault();
+    }
   });
 
   /* ---------- init ---------- */
 
   function renderAll() {
     renderTodos();
+    renderArchived();
     renderHorizons();
     renderBoard();
     renderChart();

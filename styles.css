@@ -256,6 +256,30 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
   min-height: 32px;
 }
 .todo-del:hover { color: var(--signal); }
+.todo-edit {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 4px 8px;
+  min-height: 32px;
+}
+.todo-edit:hover { color: var(--sea); }
+.todo-edit:disabled { visibility: hidden; }
+.todo-edit-input {
+  flex: 1;
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--signal);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.archive-list { margin-top: 8px; }
+.archive-item .todo-text { color: var(--ink-soft); }
+.saved-indicator { opacity: 0; transition: opacity 200ms ease; color: var(--sea); font-weight: 600; }
+.saved-indicator.is-visible { opacity: 1; }
 
 /* ---------- horizons ---------- */
 
