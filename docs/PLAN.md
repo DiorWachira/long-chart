@@ -10,3 +10,7 @@
 - [x] git init, feature branch, commit
 - [x] Create GitHub repo Diorwachira/long-chart, push, merge to main
 - [x] Deploy via GitHub Pages
+- [x] SVG favicon for the browser tab
+- [x] Seed sample content for first-run users + reset
+- [x] 5-step guided tour (spotlight, n/N, keyboard, focus trap, `?` replay)
+- [x] Shortcuts 1–4, export/import JSON

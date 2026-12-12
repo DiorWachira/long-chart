@@ -30,8 +30,10 @@ view, max width 960px; the chart is a single SVG with rings at fixed radii.
 ## References
 - Vintage nautical charts & expedition maps (structure, rings, rhumb feel)
 - Moleskine travel journals (paper, ink, stamp aesthetic)
-- Things 3 (calm todo density), Notion (quiet panels)
+- Things 3 (calm todo density), Notion (quiet panels), Todoist (waypoint-style quick add)
+- Milanote / Pinterest (vision-board pin grids)
 - Bauhaus wayfinding (clear signage typography)
+- NN/g onboarding guidance (opt-in first-run tour, coach marks with spotlight cut-out, n/N progress, keyboard support) — implemented as the 5-step tour replayable with `?`
 
 ## Non-goals
 No accounts, no backend, no sync — localStorage only. No charts/analytics beyond
