@@ -121,17 +121,38 @@
   function renderChart() {
     var svg = document.getElementById("chart-svg");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var list = document.getElementById("chart-list");
+    list.innerHTML = "";
+
+    var anyGoals = false;
 
     for (var year = 10; year >= 1; year--) {
       var r = RING_MIN + (year - 1) * RING_STEP;
       var h = state.horizons[String(year)] || { goal: "", pct: 0 };
       var pct = Math.min(100, Math.max(0, Number(h.pct) || 0));
       var circ = 2 * Math.PI * r;
+      if (h.goal || pct > 0) anyGoals = true;
+
+      var g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", "ring-group");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", "Open " + year + (year === 1 ? " year" : " years") + " horizon" +
+        (h.goal ? ": " + h.goal : "") + (pct ? ", " + pct + " percent progress" : ""));
+
+      var open = function (y) {
+        return function () { activateView("horizons"); focusHorizon(y); };
+      }(year);
+      g.addEventListener("click", open);
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e.currentTarget.__year); }
+      });
+      g.__year = year;
 
       var track = document.createElementNS(SVG_NS, "circle");
       track.setAttribute("cx", CX); track.setAttribute("cy", CY); track.setAttribute("r", r);
       track.setAttribute("class", "ring-track");
-      svg.appendChild(track);
+      g.appendChild(track);
 
       if (pct > 0) {
         var prog = document.createElementNS(SVG_NS, "circle");
@@ -139,18 +160,30 @@
         prog.setAttribute("class", "ring-prog");
         prog.setAttribute("stroke-dasharray", (circ * pct / 100) + " " + circ);
         prog.setAttribute("transform", "rotate(-90 " + CX + " " + CY + ")");
-        svg.appendChild(prog);
+        g.appendChild(prog);
       }
 
       var label = document.createElementNS(SVG_NS, "text");
       label.setAttribute("x", CX); label.setAttribute("y", CY - r - 6);
       label.setAttribute("class", "ring-label");
+      label.setAttribute("pointer-events", "none");
       label.textContent = year + "y";
-      label.addEventListener("click", function (y) {
-        return function () { activateView("horizons"); focusHorizon(y); };
-      }(year));
-      svg.appendChild(label);
+      g.appendChild(label);
+
+      svg.appendChild(g);
+
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "link-btn";
+      btn.textContent = year + (year === 1 ? " year" : " years") + " — " +
+        (h.goal || "no goal set") + (pct ? " (" + pct + "%)" : "");
+      btn.addEventListener("click", open);
+      li.appendChild(btn);
+      list.appendChild(li);
     }
+
+    document.getElementById("chart-empty").hidden = anyGoals;
 
     document.getElementById("chart-date").textContent =
       new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });

@@ -200,6 +200,40 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
   margin-top: 12px;
 }
 
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-top: 10px;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 22px; height: 0;
+  border-top: 4px solid var(--hairline);
+  vertical-align: middle;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.legend-arc { border-top-color: var(--sea); }
+
+.chart-empty { text-align: center; margin-top: 14px; }
+
+.ring-group { cursor: pointer; outline: none; }
+.ring-group:focus-visible .ring-track { stroke: var(--signal); stroke-width: 12; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- today ---------- */
 
 .todo-form { display: flex; gap: 8px; margin-bottom: 12px; }
