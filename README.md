@@ -20,6 +20,11 @@ Data lives in your browser's `localStorage`; nothing leaves the machine.
 - **Horizons** — one goal + progress slider per year, 1 through 10.
 - **Board** — vision board pins (image URL + caption).
 - Light/dark theme (follows system by default, toggle in the header), responsive down to 375 px.
+- First-run welcome + 5-step guided tour (spotlight coach marks, n/N progress, Back/Next/Finish/×, ←/→/Esc, focus trap, replay with `?`).
+- Sample waypoints, horizons and pins seeded for new users; **Reset** in the footer restores them.
+- Keyboard shortcuts: `1`–`4` switch views, `?` replays the tour.
+- Data tools in the footer: export/import JSON, reset.
+- SVG favicon (the chart mark) on the browser tab.
 
 ## Design
 

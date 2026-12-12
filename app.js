@@ -3,24 +3,45 @@
   "use strict";
 
   var STORE_KEY = "long-chart-v1";
+  var TOUR_KEY = "long-chart-tour-seen";
 
-  var defaultState = function () {
+  function seedState() {
     return {
-      theme: null, // null = follow system
-      todos: [],   // { id, text, done }
-      horizons: {}, // { "1": { goal, pct }, ... "10": ... }
-      pins: []     // { id, img, cap }
+      theme: null,
+      todos: [
+        { id: uid(), text: "Book the flights for the autumn trip", done: false },
+        { id: uid(), text: "Read chapter 4 of the navigation book", done: true },
+        { id: uid(), text: "Water the plants before the weekend", done: false }
+      ],
+      horizons: {
+        "1": { goal: "Run a 10k without stopping", pct: 40 },
+        "2": { goal: "Save an emergency fund of 3 months", pct: 25 },
+        "5": { goal: "Speak a second language conversationally", pct: 10 },
+        "10": { goal: "Own a small place by the sea", pct: 5 }
+      },
+      pins: [
+        { id: uid(), img: "https://picsum.photos/seed/longchart-sea/640/480", cap: "A small place by the sea" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-trail/640/480", cap: "The coastal trail, end to end" },
+        { id: uid(), img: "https://picsum.photos/seed/longchart-desk/640/480", cap: "A quiet desk for deep work" }
+      ]
     };
-  };
+  }
+
+  function defaultState() {
+    return { theme: null, todos: [], horizons: {}, pins: [] };
+  }
 
   var state = load();
 
   function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return defaultState();
+      if (!raw) {
+        var seeded = seedState();
+        localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
+        return seeded;
+      }
       var parsed = JSON.parse(raw);
-      var base = defaultState();
       return {
         theme: parsed.theme || null,
         todos: Array.isArray(parsed.todos) ? parsed.todos : [],
@@ -61,12 +82,7 @@
 
   /* ---------- tabs ---------- */
 
-  var tabs = document.querySelectorAll(".tab");
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      activateView(tab.getAttribute("data-view"));
-    });
-  });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
 
   function activateView(name) {
     tabs.forEach(function (t) {
@@ -79,6 +95,12 @@
     });
     if (name === "chart") renderChart();
   }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activateView(tab.getAttribute("data-view"));
+    });
+  });
 
   /* ---------- chart ---------- */
 
@@ -277,9 +299,7 @@
         img.src = p.img;
         img.alt = p.cap;
         img.loading = "lazy";
-        img.addEventListener("error", function () {
-          img.remove();
-        });
+        img.addEventListener("error", function () { img.remove(); });
         card.appendChild(img);
       }
 
@@ -305,11 +325,184 @@
     document.getElementById("board-empty").style.display = state.pins.length ? "none" : "";
   }
 
+  /* ---------- data: export / import / reset ---------- */
+
+  document.getElementById("export-btn").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "long-chart-data.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("import-input").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(reader.result);
+        state = {
+          theme: parsed.theme || null,
+          todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+          horizons: parsed.horizons && typeof parsed.horizons === "object" ? parsed.horizons : {},
+          pins: Array.isArray(parsed.pins) ? parsed.pins : []
+        };
+        save();
+        applyTheme();
+        renderTodos();
+        renderHorizons();
+        renderBoard();
+        renderChart();
+      } catch (err) {
+        alert("That file is not valid Long Chart data.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    if (!confirm("Reset everything and reload the sample chart?")) return;
+    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(TOUR_KEY);
+    location.reload();
+  });
+
+  /* ---------- guided tour ---------- */
+
+  var TOUR_STEPS = [
+    { view: "chart", target: "#chart-svg", title: "The chart", body: "Each ring is a horizon, 1 to 10 years out. Arcs show progress you set in Horizons. Select a ring to jump there." },
+    { view: "today", target: "#todo-form", title: "Today's route", body: "Waypoints for today. Add one, tick it off — the chart centre counts what's left. Keys 1 to 4 switch views." },
+    { view: "horizons", target: "#horizon-list", title: "Horizons", body: "Write what should be true in 1, 2, 5, 10 years, then drag the progress slider. The rings redraw themselves." },
+    { view: "board", target: "#pin-form", title: "Vision board", body: "Pin the places you want to reach — an image and a caption. These are your ports of call." },
+    { view: "chart", target: ".footer-data", title: "Your data stays with you", body: "Everything is stored in this browser only. Export it as JSON any time from the footer, or reset to see this tour again. Press ? to replay it." }
+  ];
+
+  var tourEl = document.getElementById("tour");
+  var spotlight = document.getElementById("tour-spotlight");
+  var card = document.getElementById("tour-card");
+  var stepEl = document.getElementById("tour-step");
+  var titleEl = document.getElementById("tour-title");
+  var bodyEl = document.getElementById("tour-body");
+  var backBtn = document.getElementById("tour-back");
+  var nextBtn = document.getElementById("tour-next");
+  var closeBtn = document.getElementById("tour-close");
+  var tourIndex = 0;
+  var lastFocus = null;
+
+  function tourSeen() {
+    try { return localStorage.getItem(TOUR_KEY) === "1"; } catch (e) { return true; }
+  }
+  function markTourSeen() {
+    try { localStorage.setItem(TOUR_KEY, "1"); } catch (e) {}
+  }
+
+  function positionTour() {
+    var step = TOUR_STEPS[tourIndex];
+    var target = document.querySelector(step.target);
+    var rect = target ? target.getBoundingClientRect() : { top: 80, left: 20, width: 300, height: 200 };
+    var pad = 8;
+    spotlight.style.top = (rect.top - pad) + "px";
+    spotlight.style.left = (rect.left - pad) + "px";
+    spotlight.style.width = (rect.width + pad * 2) + "px";
+    spotlight.style.height = (rect.height + pad * 2) + "px";
+
+    stepEl.textContent = (tourIndex + 1) + " / " + TOUR_STEPS.length;
+    titleEl.textContent = step.title;
+    bodyEl.textContent = step.body;
+    backBtn.disabled = tourIndex === 0;
+    nextBtn.textContent = tourIndex === TOUR_STEPS.length - 1 ? "Finish" : "Next";
+
+    var cw = card.offsetWidth, ch = card.offsetHeight;
+    var top = rect.bottom + 16;
+    if (top + ch > window.innerHeight - 12) top = Math.max(12, rect.top - ch - 16);
+    var left = Math.min(Math.max(12, rect.left), window.innerWidth - cw - 12);
+    card.style.top = top + "px";
+    card.style.left = left + "px";
+  }
+
+  function showTourStep(i) {
+    tourIndex = i;
+    activateView(TOUR_STEPS[i].view);
+    renderAll();
+    requestAnimationFrame(positionTour);
+    nextBtn.focus();
+  }
+
+  function startTour() {
+    lastFocus = document.activeElement;
+    tourEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    showTourStep(0);
+  }
+
+  function endTour() {
+    tourEl.hidden = true;
+    document.body.style.overflow = "";
+    markTourSeen();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (tourIndex === TOUR_STEPS.length - 1) endTour();
+    else showTourStep(tourIndex + 1);
+  });
+  backBtn.addEventListener("click", function () {
+    if (tourIndex > 0) showTourStep(tourIndex - 1);
+  });
+  closeBtn.addEventListener("click", endTour);
+
+  tourEl.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { endTour(); e.stopPropagation(); }
+    else if (e.key === "ArrowRight" || e.key === "Enter") { nextBtn.click(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { backBtn.click(); e.preventDefault(); }
+    else if (e.key === "Tab") {
+      var focusables = [backBtn, closeBtn, nextBtn].filter(function (b) { return !b.disabled; });
+      var idx = focusables.indexOf(document.activeElement);
+      if (e.shiftKey && (idx <= 0)) { focusables[focusables.length - 1].focus(); e.preventDefault(); }
+      else if (!e.shiftKey && idx === focusables.length - 1) { focusables[0].focus(); e.preventDefault(); }
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (!tourEl.hidden) positionTour();
+  });
+
+  /* ---------- welcome + help + shortcuts ---------- */
+
+  var welcome = document.getElementById("welcome");
+  document.getElementById("tour-start").addEventListener("click", function () {
+    welcome.hidden = true;
+    startTour();
+  });
+  document.getElementById("tour-skip").addEventListener("click", function () {
+    welcome.hidden = true;
+    markTourSeen();
+  });
+  document.getElementById("help-btn").addEventListener("click", function () {
+    startTour();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (!tourEl.hidden) return;
+    var views = ["chart", "today", "horizons", "board"];
+    if (e.key >= "1" && e.key <= "4") activateView(views[Number(e.key) - 1]);
+    else if (e.key === "?") startTour();
+  });
+
   /* ---------- init ---------- */
 
+  function renderAll() {
+    renderTodos();
+    renderHorizons();
+    renderBoard();
+    renderChart();
+  }
+
   applyTheme();
-  renderTodos();
-  renderHorizons();
-  renderBoard();
-  renderChart();
+  renderAll();
+  if (!tourSeen()) welcome.hidden = false;
 })();

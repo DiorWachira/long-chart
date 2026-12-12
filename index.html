@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Long Chart — a life, plotted</title>
 <meta name="description" content="Todos, 1–10 year plans and vision boards drawn as one expedition chart.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,6 +33,7 @@
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
       <span class="theme-toggle-icon" aria-hidden="true"></span>
     </button>
+    <button id="help-btn" class="help-btn" type="button" aria-label="Show tour and shortcuts" title="Tour & shortcuts (?)">?</button>
   </div>
 </header>
 
@@ -86,7 +89,42 @@
 
 <footer class="footer">
   <p>Drawn locally in your browser — nothing leaves this page.</p>
+  <p class="footer-data">
+    <button id="export-btn" class="link-btn" type="button">Export data</button>
+    <label class="link-btn" for="import-input">Import data</label>
+    <input id="import-input" type="file" accept="application/json" hidden>
+    <button id="reset-btn" class="link-btn" type="button">Reset</button>
+  </p>
 </footer>
+
+<!-- first-run welcome -->
+<div id="welcome" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <h2 id="welcome-title" class="dialog-title">Welcome aboard</h2>
+    <p>The Long Chart plots your todos, your 1–10 year horizons and your vision board as one expedition.
+       A two-minute tour will show you the waters. Sample waypoints are already plotted so you can see how it feels.</p>
+    <div class="dialog-actions">
+      <button id="tour-start" class="btn" type="button">Start the tour</button>
+      <button id="tour-skip" class="link-btn" type="button">Not now</button>
+    </div>
+  </div>
+</div>
+
+<!-- guided tour -->
+<div id="tour" class="tour" hidden>
+  <div id="tour-spotlight" class="tour-spotlight"></div>
+  <div id="tour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <p class="tour-step" id="tour-step">1 / 5</p>
+    <h2 id="tour-title" class="tour-title"></h2>
+    <p id="tour-body" class="tour-body"></p>
+    <div class="tour-actions">
+      <button id="tour-back" class="link-btn" type="button">Back</button>
+      <span class="tour-spacer"></span>
+      <button id="tour-close" class="link-btn" type="button" aria-label="Close tour">×</button>
+      <button id="tour-next" class="btn" type="button">Next</button>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>

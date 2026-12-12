@@ -328,6 +328,79 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
 }
 .pin-del:hover { color: var(--signal); }
 
+/* ---------- help / dialogs / tour ---------- */
+
+.help-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.help-btn:hover { color: var(--signal); border-color: var(--signal); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 31, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 40;
+}
+.overlay[hidden] { display: none; }
+
+.dialog {
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  max-width: 460px;
+  padding: 28px;
+}
+.dialog-title { font-family: var(--font-display); font-size: 26px; margin: 0 0 12px; }
+.dialog-actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+
+.tour { position: fixed; inset: 0; z-index: 50; }
+.tour[hidden] { display: none; }
+.tour-spotlight {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(20, 26, 31, 0.62);
+  transition: top 200ms ease, left 200ms ease, width 200ms ease, height 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) { .tour-spotlight { transition: none; } }
+
+.tour-card {
+  position: absolute;
+  width: min(360px, calc(100vw - 40px));
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(20, 26, 31, 0.25);
+}
+.tour-step { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.tour-title { font-family: var(--font-display); font-size: 20px; margin: 0 0 8px; }
+.tour-body { margin: 0 0 16px; font-size: 14px; color: var(--ink); }
+.tour-actions { display: flex; align-items: center; gap: 10px; }
+.tour-spacer { flex: 1; }
+
+.link-btn {
+  font: inherit;
+  font-size: 14px;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 4px;
+  min-height: 32px;
+}
+.link-btn:hover { color: var(--signal); }
+
 /* ---------- footer ---------- */
 
 .footer {
@@ -337,6 +410,7 @@ main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
   color: var(--ink-soft);
   font-size: 13px;
 }
+.footer-data { display: flex; gap: 14px; justify-content: center; }
 
 /* ---------- small screens ---------- */
 
